@@ -1,0 +1,186 @@
+{
+  "version": "2026-01-30",
+  "currency": "USD",
+  "items": [
+    {
+      "id": "toner_507a_black",
+      "category": "Office Supplies",
+      "displayName": "Toner – 507A Black",
+      "approvedUrl": "https://www.amazon.com/Cartridges-CE400X-Remanufactured-Compatible-Enterprise/dp/B0DYNQR45S",
+      "defaultQty": 1,
+      "unit": "Pack of 2",
+      "unitPrice": 85.99,
+      "notes": ""
+    },
+    {
+      "id": "paper_amazon_basics",
+      "category": "Office Supplies",
+      "displayName": "Printer Paper – Amazon Basics",
+      "approvedUrl": "https://www.amazon.com/AmazonBasics-Multipurpose-Copy-Printer-Paper/dp/B01FV0F75G",
+      "defaultQty": 1,
+      "unit": "Ream",
+      "unitPrice": 7.25,
+      "notes": ""
+    },
+    {
+      "id": "dymo_1750110",
+      "category": "Office Supplies",
+      "displayName": "Dymo Labels – 1750110",
+      "approvedUrl": "https://www.amazon.com/Rolls-Compatible-Self-Adhesive-Address-Labels/dp/B01H1MKQTO",
+      "defaultQty": 1,
+      "unit": "10 Rolls",
+      "unitPrice": 20.9,
+      "notes": ""
+    },
+    {
+      "id": "fedex_shipping_label_paper",
+      "category": "Labels & Forms",
+      "displayName": "Shipping Label Paper",
+      "approvedUrl": "https://www.amazon.com/RyhamPaper-Shipping-Adhesive-Address-Printer/dp/B07YB76R9W/ref=sxin_17_pa_sp_search_thematic_sspa?content-id=amzn1.sym.3a0d13e4-3c7b-401b-87d9-d25eb6b8a9fa%3Aamzn1.sym.3a0d13e4-3c7b-401b-87d9-d25eb6b8a9fa&crid=2P32M9TGUBCC0&cv_ct_cx=half%2Bsheet%2Bshipping%2Blabels%2Bwith%2Breceipt&keywords=half%2Bsheet%2Bshipping%2Blabels%2Bwith%2Breceipt&pd_rd_i=B07YB76R9W&pd_rd_r=ec2aee20-0adc-457d-8c97-ade6cbc4ded9&pd_rd_w=5iX2a&pd_rd_wg=liVHf&pf_rd_p=3a0d13e4-3c7b-401b-87d9-d25eb6b8a9fa&pf_rd_r=J9JDST53VMRZ352EH411&qid=1769809354&s=office-products&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=half%2Bsheet%2Bshipping%2Blabels%2Bwith%2Breciept%2Coffice-products%2C143&sr=1-4-6e60e730-e094-43e9-99e8-1a4854cd27ff-spons&aref=uO157XzeK6&sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&th=1",
+      "defaultQty": 1,
+      "unit": "Pack of 200",
+      "unitPrice": 12.99,
+      "notes": ""
+    },
+    {
+      "id": "product_catalogs",
+      "category": "Labels & Forms",
+      "displayName": "Product Catalogs",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "Bundle",
+      "unitPrice": 15,
+      "notes": "Supplier print bundle"
+    },
+    {
+      "id": "Poly Shipping",
+      "category": "Packing Supplies",
+      "displayName": "GDefy Poly Bags",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "Bag",
+      "unitPrice": 42,
+      "notes": "Supplier order (case pricing)"
+    },
+    {
+      "id": "shipping_labels_generic",
+      "category": "Labels & Forms",
+      "displayName": "Shipping Labels",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "Roll",
+      "unitPrice": 21.5,
+      "notes": ""
+    },
+    {
+      "id": "box_1_2_pair",
+      "category": "Shipping Boxes",
+      "displayName": "Shipping Box – 1–2 Pair",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "Bundle",
+      "unitPrice": 0.85,
+      "notes": "Supplier"
+    },
+    {
+      "id": "box_2_3_pair",
+      "category": "Shipping Boxes",
+      "displayName": "Shipping Box – 2–3 Pair",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 1.05,
+      "notes": "Supplier"
+    },
+    {
+      "id": "box_binoc",
+      "category": "Shipping Boxes",
+      "displayName": "Binoc Box",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 0.65,
+      "notes": "Supplier"
+    },
+    {
+      "id": "box_wholesale",
+      "category": "Shipping Boxes",
+      "displayName": "Wholesale Shipping Box",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 1.4,
+      "notes": "Supplier"
+    },
+    {
+      "id": "box_15_75x10_75x6_375",
+      "category": "Shipping Boxes",
+      "displayName": "Shipping Box – 15.75 × 10.75 × 6.375",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 1.2,
+      "notes": "Supplier"
+    },
+    {
+      "id": "box_15x13x5_5",
+      "category": "Shipping Boxes",
+      "displayName": "Shipping Box – 15 × 13 × 5.5",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 1.15,
+      "notes": "Supplier"
+    },
+    {
+      "id": "shoebox_size_1",
+      "category": "Shoe Boxes",
+      "displayName": "Shoe Box – Size 1",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 0.7,
+      "notes": "Supplier order"
+    },
+    {
+      "id": "shoebox_size_2",
+      "category": "Shoe Boxes",
+      "displayName": "Shoe Box – Size 2",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 0.75,
+      "notes": "Supplier order"
+    },
+    {
+      "id": "shoebox_size_3",
+      "category": "Shoe Boxes",
+      "displayName": "Shoe Box – Size 3",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 0.85,
+      "notes": "Supplier order"
+    },
+    {
+      "id": "shoebox_size_4",
+      "category": "Shoe Boxes",
+      "displayName": "Shoe Box – Size 4",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 0.95,
+      "notes": "Supplier order"
+    },
+    {
+      "id": "shoebox_size_5",
+      "category": "Shoe Boxes",
+      "displayName": "Shoe Box – Size 5",
+      "approvedUrl": "",
+      "defaultQty": 0,
+      "unit": "box",
+      "unitPrice": 1.05,
+      "notes": "Supplier order"
+    }
+  ]
+}

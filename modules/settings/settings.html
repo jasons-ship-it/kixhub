@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cycle Count – Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .section {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      margin: 0 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .setting-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      column-gap: 12px;
+      margin-top: 14px;
+      align-items: start;
+    }
+
+    .setting-row input[type="checkbox"] {
+      transform: scale(1.15);
+      margin-top: 4px;
+    }
+
+    .setting-label {
+      font-weight: bold;
+    }
+
+    .setting-field input,
+    .setting-field select {
+      width: 320px;
+      padding: 6px;
+      margin-top: 4px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+      max-width: 600px;
+    }
+
+    .actions {
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #status.ok {
+      color: #1f8a3b;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    #status.error {
+      color: #b00020;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .section {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.csv-block {
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.csv-meta {
+  margin-bottom: 10px;
+}
+
+.csv-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.csv-policy {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.btn {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f7f7f7;
+  text-decoration: none;
+  color: #000;
+}
+
+.muted {
+  font-size: 12px;
+  color: #666;
+}
+
+.target-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.target-table th,
+.target-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.target-table th {
+  background: #f5f5f5;
+}
+
+.target-add {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.target-add .row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.target-table button {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+  </style>
+</head>
+<body>
+
+<h1>Cycle Count – System Settings</h1>
+<div id="status"></div>
+
+<!-- EMAIL -->
+<div class="section">
+  <h2>Email Reporting</h2>
+
+  <div class="setting-row">
+    <input type="checkbox" id="emailEnabled">
+    <div class="setting-field">
+      <div class="setting-label">Enable daily summary email</div>
+      <div class="setting-desc">
+        Sends one daily email summarizing all cycle count activity with CSV attachments.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Recipient emails</div>
+      <input id="emailTo" placeholder="inventory@example.com">
+      <div class="setting-desc">
+        Comma-separated list of recipients.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Send on zero-activity days</div>
+      <select id="sendOnZero">
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+      </select>
+      <div class="setting-desc">
+        If disabled, no email will be sent when no bins are counted.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Send time (local)</div>
+      <input id="sendTime" placeholder="18:00">
+      <div class="setting-desc">
+        Time of day the summary email should be sent.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="attachActions">
+    <div class="setting-field">
+      <div class="setting-label">Attach actions CSV</div>
+      <div class="setting-desc">
+        Includes all cycle count attempts and statuses.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="attachChanges">
+    <div class="setting-field">
+      <div class="setting-label">Attach changes CSV</div>
+      <div class="setting-desc">
+        Includes before and after quantity changes.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="attachExceptions">
+    <div class="setting-field">
+      <div class="setting-label">Attach exceptions CSV</div>
+      <div class="setting-desc">
+        Includes errors such as SKU mismatches and invalid scans.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="attachFlags">
+    <div class="setting-field">
+      <div class="setting-label">Attach flags CSV</div>
+      <div class="setting-desc">
+        Includes bins flagged by operators for review.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+  <input type="checkbox" id="attachReturnsPutaway">
+  <div class="setting-field">
+    <div class="setting-label">Attach returns putaway CSV</div>
+    <div class="setting-desc">
+      Includes all SKU putaway activity from the returns intake tool.
+    </div>
+  </div>
+</div>
+</div>
+<!-- VARIANCE -->
+<div class="section">
+  <h2>Variance Monitoring</h2>
+
+  <div class="setting-row">
+    <input type="checkbox" id="varianceEnabled">
+    <div class="setting-field">
+      <div class="setting-label">Enable variance monitoring</div>
+      <div class="setting-desc">
+        Detects large differences between expected and counted quantities.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Unit threshold</div>
+      <input type="number" id="unitThreshold">
+      <div class="setting-desc">
+        Absolute unit difference required to trigger variance.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Percent threshold</div>
+      <input type="number" id="percentThreshold">
+      <div class="setting-desc">
+        Percentage difference required to trigger variance.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Minimum expected units</div>
+      <input type="number" id="minExpected">
+      <div class="setting-desc">
+        Prevents small bins from generating noise.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="ignoreZero">
+    <div class="setting-field">
+      <div class="setting-label">Ignore zero-to-zero variance</div>
+      <div class="setting-desc">
+        Prevents empty bins from triggering alerts.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <span></span>
+    <div class="setting-field">
+      <div class="setting-label">Dwell hours before target</div>
+      <input type="number" id="dwellHours">
+      <div class="setting-desc">
+        Delay before a high-variance bin is added to the target list.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CSV MANAGEMENT ================= -->
+<div class="section">
+  <h2>CSV Management</h2>
+
+  <div class="csv-block">
+    <h3>Products CSV</h3>
+
+    <div class="csv-meta">
+      <div><strong>Active file:</strong> <span id="productsFileName">Products_1-09-26.csv</span></div>
+      <div class="muted">Required headers: <code>ProductCode, Barcode, AverageCost</code></div>
+    </div>
+
+    <div class="csv-actions">
+      <a href="/templates/products.csv" class="btn">Download template</a>
+      <input type="file" id="productsUpload" accept=".csv">
+    </div>
+  </div>
+
+  <div class="csv-block">
+    <h3>Bins CSV</h3>
+
+    <div class="csv-meta">
+      <div><strong>Active file:</strong> <span id="binsFileName">Warehouse Bins - Locations.csv</span></div>
+      <div class="muted">Required headers: <code>Bin</code></div>
+    </div>
+
+    <div class="csv-actions">
+      <a href="/templates/bins.csv" class="btn">Download template</a>
+      <input type="file" id="binsUpload" accept=".csv">
+    </div>
+  </div>
+
+  <div class="csv-policy">
+    
+   
+
+    
+  </div>
+</div>
+
+<div class="section">
+  <h2>Target Bin Queue</h2>
+
+  <div class="muted" style="margin-bottom:10px;">
+    The top bin in this list is the next bin operators will be directed to count.
+    Reordering this list changes priority immediately.
+  </div>
+
+  <table class="target-table">
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Bin</th>
+        <th>Reason</th>
+        <th>Added</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="targetBinTable"></tbody>
+  </table>
+
+  <div class="target-add">
+    <h3>Add Target Bin</h3>
+    <div class="row">
+      <input id="newTargetBin" placeholder="Bin code (SR-AF-22-A1)">
+      <select id="newTargetReason">
+        <option value="MANUAL">Manual</option>
+        <option value="HIGH_VARIANCE">High variance</option>
+        <option value="RECOUNT">Recount requested</option>
+      </select>
+      <button id="addTargetBtn">Add</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- SAFETY -->
+<div class="section">
+  <h2>Safety Controls</h2>
+
+  <div class="setting-row">
+    <input type="checkbox" id="readOnly">
+    <div class="setting-field">
+      <div class="setting-label">Read-only mode</div>
+      <div class="setting-desc">
+        Disables all write operations while allowing scans and reporting.
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-row">
+    <input type="checkbox" id="disableCin7">
+    <div class="setting-field">
+      <div class="setting-label">Disable Cin7 writes</div>
+      <div class="setting-desc">
+        Prevents any inventory updates from being sent to Cin7.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button onclick="save()">Save Settings</button>
+</div>
+
+<script>
+  /* load() and save() for settings.json remain unchanged */
+  async function loadSettings() {
+  const res = await fetch("/api/settings");
+  const settings = await res.json();
+
+  // EMAIL
+  document.getElementById("emailEnabled").checked = settings.email?.enabled ?? false;
+  document.getElementById("emailTo").value = (settings.email?.to || []).join(", ");
+  document.getElementById("sendOnZero").value = String(settings.email?.sendOnZeroActivity ?? true);
+  document.getElementById("sendTime").value = settings.email?.sendTimeLocal ?? "05:00";
+
+  document.getElementById("attachActions").checked = !!settings.email?.attachCsv?.actions;
+  document.getElementById("attachChanges").checked = !!settings.email?.attachCsv?.changes;
+  document.getElementById("attachExceptions").checked = !!settings.email?.attachCsv?.exceptions;
+  document.getElementById("attachFlags").checked = !!settings.email?.attachCsv?.flags;
+  document.getElementById("attachReturnsPutaway").checked = !!settings.email?.attachCsv?.returnsPutaway;
+
+  // VARIANCE
+  document.getElementById("varianceEnabled").checked = !!settings.varianceMonitoring?.enabled;
+  document.getElementById("unitThreshold").value = settings.varianceMonitoring?.unitThreshold ?? 100;
+  document.getElementById("percentThreshold").value = settings.varianceMonitoring?.percentThreshold ?? 50;
+  document.getElementById("minExpected").value = settings.varianceMonitoring?.minimumExpectedUnits ?? 10;
+  document.getElementById("ignoreZero").checked = !!settings.varianceMonitoring?.ignoreZeroToZero;
+  document.getElementById("dwellHours").value = settings.varianceMonitoring?.dwellHoursBeforeTarget ?? 24;
+
+  // SAFETY
+  document.getElementById("readOnly").checked = !!settings.safety?.readOnlyMode;
+  document.getElementById("disableCin7").checked = !!settings.safety?.disableWritesToCin7;
+}
+
+async function save() {
+  const payload = {
+    email: {
+      enabled: document.getElementById("emailEnabled").checked,
+      to: document.getElementById("emailTo").value
+        .split(",")
+        .map(e => e.trim())
+        .filter(Boolean),
+      sendOnZeroActivity: document.getElementById("sendOnZero").value === "true",
+      sendTimeLocal: document.getElementById("sendTime").value,
+      attachCsv: {
+        actions: document.getElementById("attachActions").checked,
+        changes: document.getElementById("attachChanges").checked,
+        exceptions: document.getElementById("attachExceptions").checked,
+        flags: document.getElementById("attachFlags").checked,
+        returnsPutaway: document.getElementById("attachReturnsPutaway").checked
+
+      }
+    },
+    varianceMonitoring: {
+      enabled: document.getElementById("varianceEnabled").checked,
+      unitThreshold: Number(document.getElementById("unitThreshold").value),
+      percentThreshold: Number(document.getElementById("percentThreshold").value),
+      minimumExpectedUnits: Number(document.getElementById("minExpected").value),
+      ignoreZeroToZero: document.getElementById("ignoreZero").checked,
+      dwellHoursBeforeTarget: Number(document.getElementById("dwellHours").value)
+    },
+    safety: {
+      readOnlyMode: document.getElementById("readOnly").checked,
+      disableWritesToCin7: document.getElementById("disableCin7").checked
+    }
+  };
+
+  await fetch("/api/settings", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  document.getElementById("status").textContent = "Settings saved";
+  document.getElementById("status").className = "ok";
+}
+
+  // =========================
+  // Target Bin UI Logic
+  // =========================
+
+  let targetBins = [];
+
+  // ---------- LOAD TARGET BINS ----------
+  async function loadTargetBins() {
+    try {
+      const res = await fetch("/api/target-bins");
+      const data = await res.json();
+
+      targetBins = Array.isArray(data.bins) ? data.bins : [];
+      renderTargetBins();
+    } catch (err) {
+      console.error("Failed to load target bins:", err);
+      targetBins = [];
+      renderTargetBins();
+    }
+  }
+
+  // ---------- SAVE TARGET BINS ----------
+  async function saveTargetBins() {
+    try {
+      await fetch("/api/target-bins", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bins: targetBins })
+      });
+    } catch (err) {
+      console.error("Failed to save target bins:", err);
+    }
+  }
+
+  // ---------- RENDER ----------
+  function renderTargetBins() {
+    const body = document.getElementById("targetBinTable");
+    body.innerHTML = "";
+
+    targetBins.forEach((t, i) => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td class="mono">${t.bin}</td>
+        <td>${t.reason}</td>
+        <td class="muted">${new Date(t.addedAt).toLocaleString()}</td>
+        <td>
+          <button onclick="moveTarget(${i}, -1)">↑</button>
+          <button onclick="moveTarget(${i}, 1)">↓</button>
+          <button onclick="removeTarget(${i})">✕</button>
+        </td>
+      `;
+
+      body.appendChild(tr);
+    });
+  }
+
+  // ---------- MUTATIONS ----------
+  function moveTarget(index, dir) {
+    const newIndex = index + dir;
+    if (newIndex < 0 || newIndex >= targetBins.length) return;
+
+    [targetBins[index], targetBins[newIndex]] =
+      [targetBins[newIndex], targetBins[index]];
+
+    renderTargetBins();
+    saveTargetBins();
+  }
+
+  function removeTarget(index) {
+    targetBins.splice(index, 1);
+    renderTargetBins();
+    saveTargetBins();
+  }
+
+  function addTarget() {
+    const binInput = document.getElementById("newTargetBin");
+    const reasonInput = document.getElementById("newTargetReason");
+
+    const bin = binInput.value.trim().toUpperCase();
+    if (!bin) return;
+
+    targetBins.push({
+      bin,
+      reason: reasonInput.value,
+      addedAt: new Date().toISOString()
+    });
+
+    binInput.value = "";
+    renderTargetBins();
+    saveTargetBins();
+  }
+
+  document
+    .getElementById("addTargetBtn")
+    .addEventListener("click", addTarget);
+
+  // ---------- BOOT ----------
+document.addEventListener("DOMContentLoaded", () => {
+  loadSettings();
+  loadTargetBins();
+});
+
+</script>
+
+
+
+
+</body>
+</html>

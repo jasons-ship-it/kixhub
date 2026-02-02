@@ -1,0 +1,22 @@
+{
+  "orderNumber": "GD-177912",
+  "customerName": "Aurie snowdon",
+  "accessioner": "josh",
+  "nonShoe": false,
+  "items": [
+    {
+      "sku": "TB9024FWG-065-M",
+      "cleanliness": "Lightly Soiled",
+      "wear": "Like New",
+      "warranty": false,
+      "notes": "",
+      "accessories": {
+        "box": false,
+        "perfectFit": false,
+        "correctiveFit": false,
+        "comfortFit": false
+      },
+      "photos": []
+    }
+  ]
+}

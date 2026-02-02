@@ -1,0 +1,635 @@
+<!-- cycle-count.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bin Cycle Count (Cin7)</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, button, textarea { padding: 8px; font-size: 14px; }
+    button { cursor: pointer; }
+    .hidden { display: none; }
+    .muted { color: #666; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f7f7f7; text-align: left; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#f2f2f2; font-size:12px; }
+    .btnSmall { padding: 4px 8px; font-size: 12px; }
+    .danger { color: #b00020; font-weight: 700; }
+    .ok { color: #1f8a3b; font-weight: 700; }
+
+    #banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 10px 14px;
+      color: #fff;
+      font-weight: 700;
+      display: none;
+      z-index: 9999;
+    }
+    #banner.success { background: #1f8a3b; }
+    #banner.warning { background: #a87400; }
+    #banner.error { background: #b00020; }
+
+    .scan-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* unify button sizing */
+    .scan-controls button {
+        min-width: 110px;
+        height: 36px;
+    }
+
+/* shove submit to the far right */
+    .scan-controls .submit-btn {
+      margin-left: auto;
+}
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+    }
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border: 6px solid rgba(255,255,255,.35);
+      border-top: 6px solid #fff;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .disabled { opacity: 0.6; pointer-events: none; }
+    .pagePad { height: 44px; }
+
+    .target-bin {
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  background: #eef6ff;
+  border: 2px solid #3b82f6;
+
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e3a8a;
+
+  white-space: nowrap;
+}
+
+  </style>
+</head>
+<body>
+
+<div id="banner"></div>
+<div id="overlay"><div class="spinner"></div></div>
+<div class="pagePad"></div>
+
+<div class="card">
+  <div class="row" style="justify-content: space-between;">
+    <h3 style="margin:0;">Bin Cycle Count <span class="pill">v2</span></h3>
+
+    <div class="row">
+      <div id="targetBinDisplay" class="target-bin"></div>
+      <button id="backBtn" class="btnSmall">Back to Dashboard</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="card hidden" id="binCard">
+  <h3 style="margin:0 0 8px 0;">Bin</h3>
+  <div class="row">
+    <div><b>Operator:</b> <span id="operatorLabel"></span></div>
+    
+  </div>
+
+  <div class="row" style="margin-top:8px;">
+    <input id="binInput" class="mono" placeholder="Scan bin..." />
+    <button id="loadBinBtn">Load Bin</button>
+    <button id="resetBtn" class="btnSmall">Reset</button>
+  </div>
+  <div class="muted" id="binMsg"></div>
+
+  <div style="margin-top:10px;">
+    <button id="flagBtn" class="btnSmall">Flag This Bin</button>
+    <span class="muted">Does not block submission</span>
+  </div>
+
+  <div id="flagBox" class="hidden" style="margin-top:8px;">
+    <textarea id="flagNote" rows="2" style="width:100%;" placeholder="Optional note (bad label, item will not scan, needs human eyes)"></textarea>
+    <div class="row" style="margin-top:6px;">
+      <button id="flagSendBtn">Submit Flag</button>
+      <button id="flagCancelBtn" class="btnSmall">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="card hidden" id="scanCard">
+  <h3 style="margin:0 0 8px 0;">Scan Items</h3>
+
+  <div class="muted" id="scanHint">
+    Scan a UPC or SKU. The system resolves to SKU and shows UPC for collision visibility.
+  </div>
+
+  <div class="row scan-controls" id="scanRow" style="margin-top:8px;">
+    <input id="scanInput" class="mono" placeholder="Scan UPC or SKU" />
+    <input id="qtyInput" class="mono" value="1" inputmode="numeric" style="width:90px;" disabled />
+    <button id="addBtn">Add +</button>
+    <button id="setQtyBtn" class="btnSmall" disabled>Set Qty</button>
+    <button id="submitBtn" class="submit-btn">Submit</button>
+    <button id="clearBtn" class="btnSmall">Clear Scans</button>
+  </div>
+
+  <div class="muted" style="margin-top:8px;">
+    Submitting with zero scans wipes the bin. You will be prompted to confirm.
+  </div>
+
+  <div class="row" style="margin-top:10px;">
+    <div class="muted" id="summary"></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:35%;">SKU</th>
+        <th style="width:35%;">UPC</th>
+        <th style="width:15%;">Count</th>
+        <th style="width:15%;">Quick</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <pre id="debug" class="mono muted" style="white-space:pre-wrap;"></pre>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  let operator = "";
+  let bin = "";
+  let expected = [];     // [{ sku, upc }]
+  let counts = new Map(); // sku -> qty
+  let lastSku = "";      // last resolved sku
+  let submitting = false;
+
+  function show(el){ el.classList.remove("hidden"); }
+  function hide(el){ el.classList.add("hidden"); }
+  function normUpper(s){ return String(s || "").trim().toUpperCase(); }
+  function isBusy(){ return submitting; }
+
+  function banner(type, msg){
+    const b = $("banner");
+    b.className = "";
+    b.classList.add(type);
+    b.textContent = msg;
+    b.style.display = "block";
+    setTimeout(() => b.style.display = "none", 4000);
+  }
+
+  function loading(on){
+    $("overlay").style.display = on ? "flex" : "none";
+  }
+
+  function setUiDisabled(on){
+    submitting = on;
+    const row = $("scanRow");
+    if (on) row.classList.add("disabled");
+    else row.classList.remove("disabled");
+  }
+
+  function setQtyControlsEnabled(on){
+    $("qtyInput").disabled = !on;
+    $("setQtyBtn").disabled = !on;
+  }
+
+  function render(){
+    const merged = expected.map(e => ({
+      sku: e.sku,
+      upc: e.upc || "",
+      qty: Number(counts.get(e.sku) || 0)
+    }));
+
+    // Summary
+    const totalSkus = merged.length;
+    const scannedSkus = merged.filter(x => x.qty > 0).length;
+    const units = merged.reduce((a,x) => a + (Number(x.qty)||0), 0);
+    $("summary").textContent =
+      `Expected lines: ${totalSkus} | Non-zero lines: ${scannedSkus} | Units scanned: ${units}`;
+
+    // Table
+    const body = $("tableBody");
+    body.innerHTML = "";
+
+    for (const row of merged) {
+      const tr = document.createElement("tr");
+
+      const highlight = row.sku === lastSku ? 'style="background:#fff7da;"' : "";
+      tr.innerHTML = `
+        <td class="mono" ${highlight}>${row.sku}</td>
+        <td class="mono" ${highlight}>${row.upc || ""}</td>
+        <td ${highlight}>${row.qty}</td>
+        <td ${highlight}>
+          <button class="btnSmall" data-act="dec" data-sku="${row.sku}">-1</button>
+          <button class="btnSmall" data-act="inc" data-sku="${row.sku}">+1</button>
+        </td>
+      `;
+      body.appendChild(tr);
+    }
+
+    body.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isBusy()) return;
+        const sku = btn.getAttribute("data-sku");
+        const act = btn.getAttribute("data-act");
+        const cur = Number(counts.get(sku) || 0);
+        if (act === "inc") counts.set(sku, cur + 1);
+        if (act === "dec") counts.set(sku, Math.max(0, cur - 1));
+        lastSku = sku;
+        setQtyControlsEnabled(true);
+        $("qtyInput").value = String(Number(counts.get(sku) || 0));
+        render();
+      });
+    });
+  }
+
+  async function resolve(code){
+    const r = await fetch("/api/resolve", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ code })
+    });
+    const d = await r.json();
+    return d;
+  }
+
+  async function loadBin(){
+    if (isBusy()) return;
+
+    const b = normUpper($("binInput").value);
+    if (!b) return;
+
+    $("binMsg").textContent = "Loading expected state from Cin7...";
+    loading(true);
+
+    try {
+      const r = await fetch(`/api/bin-state?bin=${encodeURIComponent(b)}`);
+      const d = await r.json();
+
+      if (!r.ok || !d.ok) {
+        loading(false);
+        if (d.error === "ERROR_INVALID_BIN") {
+          banner("error", "Invalid bin. Location not recognized.");
+          $("binMsg").innerHTML = `<span class="danger">Invalid bin.</span>`;
+          return;
+        }
+        banner("error", "Inventory system unavailable. Try again later.");
+        $("binMsg").innerHTML = `<span class="danger">Cin7 unavailable.</span>`;
+        return;
+      }
+
+      bin = d.bin;
+      expected = (d.expected || []).map(x => ({ sku: normUpper(x.sku), upc: String(x.upc || "").trim() }));
+
+      // All counts start at 0
+      counts = new Map();
+      lastSku = "";
+      setQtyControlsEnabled(false);
+      $("qtyInput").value = "1";
+
+      $("binMsg").innerHTML = `<span class="ok">Loaded</span> ${bin}. Counts are zero. Start scanning.`;
+      show($("scanCard"));
+      render();
+      $("scanInput").focus();
+      loading(false);
+
+    } catch (e) {
+      loading(false);
+      banner("error", "Inventory system unavailable. Try again later.");
+      $("binMsg").innerHTML = `<span class="danger">Cin7 unavailable.</span>`;
+    }
+  }
+
+  async function addScan(){
+    if (isBusy()) return;
+    if (!bin) return;
+
+    const raw = $("scanInput").value.trim();
+    if (!raw) return;
+
+    try {
+      const d = await resolve(raw);
+
+      if (!d.ok) {
+        banner("error", "SKU not found, please recheck and try again.");
+        $("scanInput").select();
+        return;
+      }
+
+      const sku = normUpper(d.sku);
+      const upc = String(d.upc || "").trim();
+
+let expectedIndex = expected.findIndex(x => x.sku === sku);
+
+if (expectedIndex === -1) {
+  // NEW SKU FOUND IN BIN – this is allowed
+  expected.push({
+    sku,
+    upc,
+    isNew: true
+  });
+  expectedIndex = expected.length - 1;
+
+  banner("warning", "SKU not expected in this bin. Added as NEW.");
+}
+
+
+      // Collision visibility: if expected UPC exists and resolver UPC differs, block.
+      const expectedUpc = expected[expectedIndex].upc || "";
+      if (expectedUpc && upc && expectedUpc !== upc) {
+        banner("error", "UPC mismatch detected. Flag bin for review.");
+        $("scanInput").select();
+        return;
+      }
+
+      const cur = Number(counts.get(sku) || 0);
+      counts.set(sku, cur + 1);
+      lastSku = sku;
+
+      // Enable qty override only after first scan
+      setQtyControlsEnabled(true);
+      $("qtyInput").value = String(Number(counts.get(sku) || 0));
+
+      $("scanInput").value = "";
+      $("scanInput").focus();
+      render();
+
+    } catch (e) {
+      banner("error", "Unexpected system error. No inventory was changed.");
+    }
+  }
+
+  function setQty(){
+    if (isBusy()) return;
+    if (!lastSku) return;
+
+    const v = Number($("qtyInput").value);
+    if (!Number.isFinite(v) || v < 0) {
+      banner("error", "Invalid quantity.");
+      return;
+    }
+
+    counts.set(lastSku, v);
+    render();
+    $("scanInput").focus();
+  }
+
+  function clearScans(){
+    if (isBusy()) return;
+    counts = new Map();
+    lastSku = "";
+    setQtyControlsEnabled(false);
+    $("qtyInput").value = "1";
+    render();
+    $("scanInput").focus();
+  }
+
+  async function submit(){
+    if (isBusy()) return;
+    if (!operator || !bin) return;
+
+    const totalUnits = Array.from(counts.values()).reduce((a,b) => a + (Number(b)||0), 0);
+    if (totalUnits === 0) {
+      const ok = window.confirm("You are submitting zero scans.\n\nThis will wipe the bin.\n\nContinue?");
+      if (!ok) return;
+      banner("warning", "You are submitting zero scans. This will wipe the bin.");
+    }
+
+    setUiDisabled(true);
+    loading(true);
+
+    // Build full bin truth counts including zeros
+    const payloadCounts = expected.map(e => ({
+      sku: e.sku,
+      upc: e.upc || "",
+      quantity: Number(counts.get(e.sku) || 0)
+    }));
+
+    try {
+      const r = await fetch("/api/bin-count", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          operator,
+          bin,
+          effectiveDateUtc: new Date().toISOString(),
+          counts: payloadCounts
+        })
+      });
+
+      const d = await r.json();
+      $("debug").textContent = JSON.stringify(d, null, 2);
+
+      loading(false);
+      setUiDisabled(false);
+
+      if (!d.ok) {
+        if (d.error === "ERROR_CIN7_UNAVAILABLE") {
+          banner("error", "Inventory system unavailable. Try again later.");
+          return;
+        }
+        if (d.error === "ERROR_CIN7_REJECTED") {
+          banner("error", "Inventory system rejected the update.");
+          return;
+        }
+        banner("error", "Unexpected system error. No inventory was changed.");
+        return;
+      }
+
+      if (d.status === "SUCCESS_NO_CHANGES_REQUIRED") {
+        banner("success", `Bin ${bin} looks good!`);
+      } else if (d.status === "SUCCESS_DEPRECATED_REACTIVATED") {
+        banner("success", "Deprecated product reactivated and counted.");
+      } else if (totalUnits === 0) {
+        banner("success", `Bin ${bin} successfully cleared.`);
+      } else {
+        banner("success", `Bin ${bin} updated successfully.`);
+      }
+
+      await refreshTargetBin();
+
+      // Reset for next bin
+      counts = new Map();
+      lastSku = "";
+      expected = [];
+      bin = "";
+      hide($("scanCard"));
+      $("binInput").value = "";
+      $("binMsg").textContent = "Scan next bin.";
+      $("scanInput").value = "";
+      $("qtyInput").value = "1";
+      setQtyControlsEnabled(false);
+      $("binInput").focus();
+
+    } catch (e) {
+      loading(false);
+      setUiDisabled(false);
+      banner("error", "Inventory system unavailable. Try again later.");
+    }
+  }
+
+  
+
+  
+
+  function resetAll(){
+    bin = "";
+    expected = [];
+    counts = new Map();
+    lastSku = "";
+    submitting = false;
+
+    $("operatorInput").value = "";
+    $("operatorLabel").textContent = "";
+    $("binInput").value = "";
+    $("binMsg").textContent = "";
+    $("scanInput").value = "";
+    $("qtyInput").value = "1";
+    $("debug").textContent = "";
+
+    hide($("binCard"));
+    hide($("scanCard"));
+    show($("loginCard"));
+    hide($("flagBox"));
+    $("operatorInput").focus();
+  }
+
+  function openFlag(){
+    if (!bin) {
+      banner("warning", "Load a bin first.");
+      return;
+    }
+    show($("flagBox"));
+    $("flagNote").focus();
+  }
+
+  async function sendFlag(){
+    if (!operator || !bin) return;
+    const note = $("flagNote").value || "";
+    try {
+      const r = await fetch("/api/bin-flag", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ operator, bin, note })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.ok) {
+        banner("error", "Unexpected system error. No inventory was changed.");
+        return;
+      }
+      banner("success", "Bin flagged for review.");
+      $("flagNote").value = "";
+      hide($("flagBox"));
+    } catch (e) {
+      banner("error", "Unexpected system error. No inventory was changed.");
+    }
+  }
+
+  function cancelFlag(){
+    $("flagNote").value = "";
+    hide($("flagBox"));
+  }
+
+  // Wire events
+  $("loadBinBtn").addEventListener("click", loadBin);
+  $("resetBtn").addEventListener("click", resetAll);
+
+  $("addBtn").addEventListener("click", addScan);
+  $("setQtyBtn").addEventListener("click", setQty);
+  $("clearBtn").addEventListener("click", clearScans);
+  $("submitBtn").addEventListener("click", submit);
+
+  $("flagBtn").addEventListener("click", openFlag);
+  $("flagSendBtn").addEventListener("click", sendFlag);
+  $("flagCancelBtn").addEventListener("click", cancelFlag);
+
+
+  // Enter shortcuts
+  $("binInput").addEventListener("keydown", e => { if (e.key === "Enter") loadBin(); });
+  $("scanInput").addEventListener("keydown", e => { if (e.key === "Enter") addScan(); });
+  $("qtyInput").addEventListener("keydown", e => { if (e.key === "Enter") setQty(); });
+  $("backBtn").addEventListener("click", () => {window.location.href = "/"; });
+
+
+  async function bootstrapOperator() {
+  try {
+    const r = await fetch("/api/whoami");
+    if (!r.ok) return;
+
+    const d = await r.json();
+    if (!d.ok || !d.operator) return;
+
+    operator = d.operator;
+    $("operatorLabel").textContent = operator;
+
+    show($("binCard"));
+    loadTargetBin();
+    $("binInput").focus();
+  } catch {
+    // Not logged in, do nothing
+  }
+}
+
+  bootstrapOperator();
+async function loadTargetBin() {
+  try {
+    const r = await fetch("/api/target-bin");
+    const d = await r.json();
+
+    if (d.ok && d.bin) {
+      document.getElementById("targetBinDisplay").textContent =
+        `Target bin: ${d.bin}`;
+    } else {
+      document.getElementById("targetBinDisplay").textContent = "";
+    }
+  } catch {
+    // Silent failure. This is informational only.
+    document.getElementById("targetBinDisplay").textContent = "";
+    console.log("Target bin API response:", d);
+
+  }
+}
+async function refreshTargetBin() {
+  try {
+    const r = await fetch("/api/target-bin");
+    const d = await r.json();
+
+    const el = document.getElementById("targetBinDisplay");
+    if (!el) return;
+
+    if (!d.ok || !d.bin) {
+      el.textContent = "No target bin";
+    } else {
+      el.textContent = `TARGET: ${d.bin} (${d.reason || "—"})`;
+    }
+  } catch (e) {
+    console.error("Failed to refresh target bin", e);
+  }
+}
+
+
+</script>
+</body>
+</html>

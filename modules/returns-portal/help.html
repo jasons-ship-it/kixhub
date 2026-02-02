@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns Assessment Portal - Help Guide</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 1.8em;
+      color: #333;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #667eea;
+    }
+
+    .faq-item {
+      margin-bottom: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: #667eea;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+    }
+
+    .faq-question {
+      background: #f8f9fa;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: #f0f2f7;
+    }
+
+    .faq-toggle {
+      font-size: 1.5em;
+      color: #667eea;
+      transition: transform 0.3s ease;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: white;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 2000px;
+    }
+
+    .faq-answer-content {
+      padding: 20px;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .faq-answer-content p {
+      margin-bottom: 12px;
+    }
+
+    .faq-answer-content ul {
+      margin: 12px 0 12px 20px;
+    }
+
+    .faq-answer-content li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 12px 16px;
+      margin: 15px 0;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+
+    .highlight.warning {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+    }
+
+    .highlight.success {
+      background: #d4edda;
+      border-left-color: #28a745;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-family: monospace;
+      margin: 10px 0;
+      border-left: 3px solid #667eea;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 15px 0;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 1.8em;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📦 Returns Assessment Portal</h1>
+      <p>Complete guide to logging returns accurately and efficiently</p>
+    </div>
+
+    <div class="content">
+      <!-- GETTING STARTED -->
+      <div class="section">
+        <h2 class="section-title">Getting Started</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I sign in?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Enter your real name in the Sign In box and click the Sign In button. Your name will appear in the top bar and the form will unlock. This is required for audit trail and credit purposes.</p>
+              <div class="highlight success">Always sign out when finished.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Why do I need to sign in?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>The sign-in requirement maintains an audit trail of who processed each return. This ensures proper accountability and ensures everyone gets credit for their work. Using a fake or invalid name is a violation of company policy.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do I need to sign out when done?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Yes. Always sign out when you're finished working. This maintains proper session management and ensures the next operator starts with a clean slate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER IDENTIFICATION -->
+      <div class="section">
+        <h2 class="section-title">Order Identification</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What order number formats are acceptable?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Two formats are accepted. Enter them exactly as shown—no extra characters:</p>
+              <div class="code-block">Shopify: GD-123456</div>
+              <div class="code-block">Amazon: 123-1234567-1234567</div>
+              <p>The order number is the single source of truth that ties shipments, returns, refunds, and customer accounts together. Without it, there's no way to guarantee the correct refund is processed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if the packing slip is missing?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Use the information you have on the shipping label to identify the customer. Search ShipStation for the order using:</p>
+              <ul>
+                <li>Customer name</li>
+                <li>Address or email</li>
+                <li>Phone number</li>
+                <li>Tracking number</li>
+                <li>Item description</li>
+              </ul>
+              <p>Once found, copy the order number from ShipStation into the portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if I can't find the order number anywhere?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Set the return aside in the Unverified Returns area and flag it for a GDefy Customer Service representative to investigate. Do not guess or create an order number. After 30 days, the item can be processed through cleaning as normal if still not identified.</p>
+              <div class="highlight warning">This is critical—without proper order identification, refunds cannot be guaranteed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOE ASSESSMENT -->
+      <div class="section">
+        <h2 class="section-title">Shoe Assessment</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Where do I find the SKU?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>The SKU is printed on the label on the outside of the shoebox. If the label is missing or unreadable, check the label on the inside of the shoe's tongue.</p>
+              <p>Acceptable format: <span class="code-block">TB9024FGU-100-M</span> (Model, Gender, Color Code, Size, Width)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if the SKU sticker is missing or damaged?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Set the item aside for a GDefy representative to assess. Do not guess the SKU. If the shoe doesn't match the SKU on the box, reject the return and stage it for disposal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I rate cleanliness?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Cleanliness measures surface condition: dirt, stains, smells, and overall tidiness. Focus on how clean the shoe looks, not how worn it is.</p>
+              <ul>
+                <li><strong>Like New:</strong> Spotless, no dirt or marks, sole is clean</li>
+                <li><strong>Lightly Soiled:</strong> Minor smudges or scuffs barely noticeable</li>
+                <li><strong>Moderately Soiled:</strong> Clear dirt spots and scuffs, would need cleaning</li>
+                <li><strong>Heavily Soiled:</strong> Visible grime, discoloration, or staining (converted to YB)</li>
+                <li><strong>Beyond Cleaning:</strong> Mold, strong odors, or contamination—not safe to handle</li>
+              </ul>
+              <p><em>Tip: When in doubt, rate lower. It's better to be conservative.</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I rate wear?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Wear measures physical usage: creases, scuffs, sole degradation, and cushioning loss. Focus on structural signs of use, not dirt.</p>
+              <ul>
+                <li><strong>Like New:</strong> Almost no signs of use, pristine soles and insoles</li>
+                <li><strong>Light Wear:</strong> Light creasing in toe box, minor scuff marks, slight sole wear</li>
+                <li><strong>Moderate Wear:</strong> Noticeable creasing, visible scratches, worn soles in areas</li>
+                <li><strong>Heavy:</strong> Deep creases, significant sole wear, loss of cushioning or support</li>
+              </ul>
+              <p><em>Important: A lightly soiled shoe can have heavy wear if heavily used. A clean shoe can be lightly worn.</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What accessories should I check?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Only check items that actually came with the return. Missing accessories trigger refund deductions, so accuracy is critical.</p>
+              <ul>
+                <li><strong>Box:</strong> Original shoebox (minor shipping damage is okay, but wrong box = reject)</li>
+                <li><strong>Perfect Fit Inserts:</strong> Yellow inserts</li>
+                <li><strong>Corrective Fit Inserts:</strong> Complimentary insoles, usually separate</li>
+                <li><strong>Comfort Fit Inserts:</strong> Default inserts, should be inside the shoe</li>
+                <li><strong>Strings / Laces:</strong> Must be present with the shoe</li>
+              </ul>
+              <div class="highlight">Customer Service uses your documentation to calculate refund deductions. Be precise.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>When should I add multiple items?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Use the "Add Another Item" button only when multiple shoes are returned on the same order. Each shoe gets its own line.</p>
+              <p>If a customer returns only one shoe from a pair, submit the return as normal and scrap the single shoe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTOS & DOCUMENTATION -->
+      <div class="section">
+        <h2 class="section-title">Photos & Documentation</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>When do I need to take photos?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <ul>
+                <li>Any visible damage or excessive dirt</li>
+                <li>Handwritten notes from the customer</li>
+                <li>Shipping labels if helpful for documentation</li>
+                <li>Bottom of shoe to show sole condition</li>
+              </ul>
+              <p>Photos are not required but are highly valuable for Customer Service when contacting customers about defects.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How many photos can I upload?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Up to 10 photos per item. Take shots of the sides, bottom, and any areas of interest or damage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if the item looks normal?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Photos are optional for normal-looking items, but 1-2 quick photos doesn't hurt and provides documentation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WARRANTY & NOTES -->
+      <div class="section">
+        <h2 class="section-title">Warranty & Special Cases</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>When should I mark something as warranty?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Check the Warranty / Exchange box if the customer has submitted a note about defects or is claiming a warranty exchange. Notes are required if checked.</p>
+              <p>Write a clear description of the claimed issue or defect. Photos are especially valuable for these cases.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if the customer claims a defect but the shoe looks fine?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Take photos anyway. When Customer Service contacts the customer, being able to show the item's actual condition can be a game-changer for resolving disputes fairly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON-SHOE RETURNS -->
+      <div class="section">
+        <h2 class="section-title">Non-Shoe & Miscellaneous Returns</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>When do I check "Non-Shoe / Misc Item"?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Check this box when a customer mistakenly ships non-shoe items or non-GDefy products. This happens more often than expected.</p>
+              <p>When checked, shoe-specific fields (SKU, Cleanliness, Wear, Accessories) are disabled. You only need Notes and should include photos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What information is required for non-shoe returns?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Gather as much information as possible. Use the shipping label to find the customer. Search ShipStation to tie the customer to a shipment. At minimum, we need something to link the customer to the item.</p>
+              <p>Include photos to document what was received.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What should I do with unrelated items?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Keep the item with its packaging and mark the current date on the box. Hold it for 30 days to give the customer a chance to reclaim it. After 30 days, the item can be scrapped.</p>
+              <p>If the customer wants the item returned, GDefy will coordinate return shipping with them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIAL CASES -->
+      <div class="section">
+        <h2 class="section-title">Special Cases</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What's a "Happy Return"?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>A Happy Return is a package where the customer has already been refunded through their original return process. The customer has already been paid out.</p>
+              <p><strong>Use these exact values:</strong></p>
+              <div class="code-block">Order Number: GD-000000</div>
+              <div class="code-block">Customer Name: Happy Returns</div>
+              <p>Do not change these values. Log item details as normal, but there's no refund calculation or deduction concern. This is simply documenting inventory that came back to us.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What's a FedEx mis-ship?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>A mis-ship is a shipment that FedEx routed back to us without the customer initiating a return. Common label notes include:</p>
+              <ul>
+                <li>"Tendered without a barcode"</li>
+                <li>"Address correction"</li>
+                <li>"Unable to forward"</li>
+              </ul>
+              <p>These are NOT customer returns and should NOT go in the Returns Assessment Portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I identify a mis-ship?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <ul>
+                <li>Label looks like a shipping label, not a return label</li>
+                <li>No customer-initiated return paperwork inside</li>
+                <li>Shoe appears brand new and unworn</li>
+                <li>Packaging looks like it came straight from our warehouse</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What do I do with a mis-ship?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p><strong>Do NOT use the Returns Assessment Portal.</strong> Set the item aside for the Shipping Department. They will:</p>
+              <ul>
+                <li>Trace the original outbound order</li>
+                <li>Re-ship the item to the correct customer</li>
+              </ul>
+              <p>Do not clean or assess mis-shipped items. They bypass the return workflow entirely.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if the box contains unsafe or personal items?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Check the Non-Shoe box, submit the return form, and stage the items for disposal. If the shoe is extremely dirty or unsanitary, reject the shipment, fill out the form, and stage for disposal as well.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What about returns from very old orders?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Returns have a standard 60-day window. Customer Service may approve exceptions. If you're unsure, flag it for a representative to review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMISSION -->
+      <div class="section">
+        <h2 class="section-title">Submission</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Why won't the Submit button turn on?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>All required fields must be complete and valid. If any field is marked red, the data entered is not valid. Check:</p>
+              <ul>
+                <li>Order number matches required format (GD-XXXXXX or XXX-XXXXXXX-XXXXXXX)</li>
+                <li>Customer name is filled in</li>
+                <li>At least one item is added</li>
+                <li>All required item fields are complete (SKU, Cleanliness, Wear for shoes)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I know the return was submitted successfully?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>You will see a green success banner appear at the top of the screen. Photos will be saved to Google Drive and the return data will be logged to the sheet.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What if I submitted something wrong?</span>
+            <div class="faq-toggle">▼</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              <p>Try to resubmit the corrected information. If it still doesn't work, contact management for assistance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

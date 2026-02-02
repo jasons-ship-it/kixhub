@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns Assessment Portal</title>
+  <link rel="stylesheet" href="/modules/returns-portal/main.css">
+</head>
+
+<body>
+
+<!-- SUCCESS BANNER -->
+<div id="successBanner" class="success-banner" style="display:none;">
+  Submission successful!
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Returns Assessment Portal</h1>
+
+  <div class="header-right">
+    <div class="signin-area">
+       <span id="accessionerDisplay" class="accessioner-name-display"></span>
+    </div>
+
+
+    <button id="helpButton" class="help-btn">Help</button>
+  </div>
+</div>
+
+<!-- ORDER SEARCH SECTION -->
+<div class="section" id="order-search-section">
+  <div class="field-block">
+    <label>Search<span class="required"></span></label>
+
+    <div style="display:flex; gap:8px;">
+      <input
+        type="text"
+        id="orderNumberInput"
+        placeholder="Order Number or Customer Name"
+        style="width: 260px;">
+
+      <button
+        type="button"
+        id="searchOrderBtn"
+        class="btn-primary">
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FORM CONTENT -->
+<div class="form-content" id="formContent">
+
+  <!-- IDENTIFICATION SECTION -->
+  <div class="section" id="identification-section">
+    <div class="top-two-fields">
+
+      <div class="field-block">
+        <label>Order Number<span class="required">*</span></label>
+        <input type="text" id="orderNumber" readonly style="background-color: #f1f5f9; cursor: not-allowed; border: 1px solid #cbd5e1;" placeholder="Auto-filled after search">
+
+      </div>
+
+      <div class="field-block">
+        <label>Customer Name<span class="required">*</span></label>
+        <input type="text" id="customerName" readonly style="background-color: #f1f5f9; cursor: not-allowed; border: 1px solid #cbd5e1;" placeholder="Auto-filled after search">
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ITEMS SECTION -->
+  <div class="section" id="items-section">
+
+    
+
+    <div id="items-container"></div>
+
+    
+  </div>
+
+  <!-- SUBMISSION SECTION -->
+  <div class="section" id="submission-section">
+    <button type="button" id="submitBtn" class="btn-primary" disabled>
+      Submit Return
+    </button>
+
+    <button type="button" id="clearFormBtn" class="btn-danger">
+      Clear Form
+    </button>
+  </div>
+
+</div> <!-- END form-content -->
+
+<script type="module" src="/modules/returns-portal/returns-portal-client.js"></script>
+
+<div id="camera-modal" class="custom-modal-overlay hidden" style="display:none;">
+  <div id="camera-window" class="modal-content" style="position: absolute; width: 50vw; max-width: 800px; padding: 20px; background: white; border-radius: 8px; text-align: center;">
+    <video id="camera-video" autoplay style="width: 100%; border: 2px solid #3182ce; border-radius: 6px;"></video>
+    <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+      <button id="take-photo-btn" class="btn-primary" style="padding: 10px 20px;">Take Photo</button>
+      <button id="close-camera-btn" class="btn-danger" style="padding: 10px 20px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="image-zoom-modal" class="custom-modal-overlay hidden" style="display:none; cursor: zoom-out;">
+  <img id="zoomed-image" style="max-width: 90vw; max-height: 90vh; border-radius: 8px; border: 3px solid white;">
+</div>
+
+</body>
+</html>

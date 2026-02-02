@@ -1,0 +1,11 @@
+{
+  "bins": [
+    {
+      "bin": "SR-AF-22-A1",
+      "reason": "UNIT_VARIANCE_37",
+      "addedAt": "2026-01-29T16:51:30.363Z",
+      "eligibleAt": "2026-01-29T16:52:30.363Z",
+      "source": "POST_COUNT"
+    }
+  ]
+}

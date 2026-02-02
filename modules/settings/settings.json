@@ -1,0 +1,38 @@
+{
+  "email": {
+    "enabled": true,
+    "to": [
+      "jasons@gdefy.com"
+    ],
+    "sendOnZeroActivity": true,
+    "sendTimeLocal": "05:01",
+    "attachCsv": {
+      "actions": true,
+      "changes": true,
+      "exceptions": true,
+      "flags": true,
+      "returnsPutaway": true
+    }
+  },
+
+  "supplies": {
+    "enabled": true,
+    "notifyEmails": [
+      "jasons@gdefy.com"
+    ],
+    "requireRemainingStock": true,
+    "showCostWarnings": true
+  },
+
+  "varianceMonitoring": {
+    "enabled": true,
+    "unitThreshold": 1,
+    "minimumExpectedUnits": 1,
+    "dwellHoursBeforeTarget": 4
+  },
+
+  "safety": {
+    "readOnlyMode": false,
+    "disableWritesToCin7": false
+  }
+}

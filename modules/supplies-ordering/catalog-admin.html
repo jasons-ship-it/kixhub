@@ -1,0 +1,299 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Supplies Catalog Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    body {
+      font-family: system-ui, Arial;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 8px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f0f0f0;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      font-size: 13px;
+      padding: 4px;
+    }
+
+    .readonly {
+      background: #f3f3f3;
+      color: #777;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .danger {
+      color: #b00020;
+      font-weight: 600;
+    }
+
+    button {
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .flash-success {
+      background-color: #d4f7dc !important;
+      transition: background-color 0.6s ease;
+    }
+
+    .flash-error {
+      background-color: #f8d7da !important;
+      transition: background-color 0.6s ease;
+    }
+
+    .draggable {
+      cursor: grab;
+    }
+
+    .drag-over {
+      outline: 2px dashed #999;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Supplies Catalog (Admin)</h2>
+<div class="muted">
+  Internal tool. Changes here immediately affect pricing, ordering, and emails.
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Category</th>
+      <th>Display Name</th>
+      <th>Unit</th>
+      <th>Unit Price</th>
+      <th>Default Qty</th>
+      <th>Approved URL</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+let CATALOG = null;
+let dragIndex = null;
+
+async function loadCatalog() {
+  const res = await fetch("/api/supplies/catalog-admin", { cache: "no-store" });
+  const data = await res.json();
+
+  if (!data.ok) return;
+
+  CATALOG = {
+    version: data.version,
+    currency: data.currency,
+    items: data.items
+  };
+
+  CATALOG.items.push(makeBlankItem());
+  render();
+}
+
+function makeBlankItem() {
+  return {
+    id: "",
+    category: "",
+    displayName: "",
+    unit: "",
+    unitPrice: 0,
+    defaultQty: 0,
+    approvedUrl: "",
+    notes: "",
+    _isNew: true
+  };
+}
+
+function slugify(str) {
+  return str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+}
+
+function render() {
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = "";
+
+  CATALOG.items.forEach((item, idx) => {
+    const tr = document.createElement("tr");
+
+    if (!item._isNew) {
+      tr.draggable = true;
+      tr.classList.add("draggable");
+    }
+
+    tr.dataset.index = idx;
+
+    tr.innerHTML = `
+      <td><input class="readonly" value="${item.id || ""}" disabled></td>
+      <td><input value="${item.category || ""}"></td>
+      <td><input value="${item.displayName || ""}"></td>
+      <td><input value="${item.unit || ""}"></td>
+      <td><input type="number" step="0.01" value="${item.unitPrice ?? 0}"></td>
+      <td><input type="number" step="1" value="${item.defaultQty ?? 0}"></td>
+      <td><input value="${item.approvedUrl || ""}"></td>
+      <td>
+        <div class="row-actions">
+          <button onclick="saveRow(${idx})">Save</button>
+          ${item._isNew ? "" : `<button class="danger" onclick="deleteRow(${idx})">Delete</button>`}
+        </div>
+      </td>
+    `;
+
+    const inputs = tr.querySelectorAll("input");
+
+    inputs[1].oninput = e => item.category = e.target.value;
+    inputs[2].oninput = e => {
+      item.displayName = e.target.value;
+      if (item._isNew) {
+        item.id = slugify(e.target.value);
+        inputs[0].value = item.id;
+      }
+    };
+    inputs[3].oninput = e => item.unit = e.target.value;
+    inputs[4].oninput = e => item.unitPrice = Number(e.target.value);
+    inputs[5].oninput = e => item.defaultQty = Number(e.target.value);
+    inputs[6].oninput = e => item.approvedUrl = e.target.value;
+
+    tbody.appendChild(tr);
+  });
+}
+
+async function saveRow(idx) {
+  const row = document.getElementById("rows").children[idx];
+  const item = CATALOG.items[idx];
+
+  if (!item.displayName) {
+    flash(row, false);
+    return;
+  }
+
+  if (item._isNew && !item.id) {
+    item.id = slugify(item.displayName);
+  }
+
+  delete item._isNew;
+
+  const payload = {
+    version: CATALOG.version,
+    currency: CATALOG.currency,
+    items: CATALOG.items.filter(i => i.id && i.displayName)
+  };
+
+  try {
+    const res = await fetch("/api/supplies/catalog-admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await res.json();
+    if (!result.ok) throw new Error();
+
+    flash(row, true);
+    setTimeout(loadCatalog, 300);
+
+  } catch {
+    flash(row, false);
+  }
+}
+
+function deleteRow(idx) {
+  CATALOG.items.splice(idx, 1);
+  saveRow(0);
+}
+
+function flash(row, ok) {
+  row.classList.add(ok ? "flash-success" : "flash-error");
+  setTimeout(() => {
+    row.classList.remove("flash-success", "flash-error");
+  }, 800);
+}
+
+// ---- drag + drop reorder ----
+document.addEventListener("dragstart", e => {
+  const row = e.target.closest("tr");
+  if (!row || !row.classList.contains("draggable")) return;
+  dragIndex = Number(row.dataset.index);
+});
+
+document.addEventListener("dragover", e => {
+  const row = e.target.closest("tr");
+  if (!row || !row.classList.contains("draggable")) return;
+  e.preventDefault();
+  row.classList.add("drag-over");
+});
+
+document.addEventListener("dragleave", e => {
+  const row = e.target.closest("tr");
+  if (!row) return;
+  row.classList.remove("drag-over");
+});
+
+document.addEventListener("drop", e => {
+  const row = e.target.closest("tr");
+  if (!row || dragIndex === null) return;
+
+  const dropIndex = Number(row.dataset.index);
+  row.classList.remove("drag-over");
+
+  if (dropIndex === dragIndex) return;
+
+  const moved = CATALOG.items.splice(dragIndex, 1)[0];
+  CATALOG.items.splice(dropIndex, 0, moved);
+
+  dragIndex = null;
+  render();
+});
+
+loadCatalog();
+</script>
+
+</body>
+</html>

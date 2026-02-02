@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KixHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* NAME GATE */
+
+    .gate {
+      max-width: 420px;
+      margin: 120px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .gate h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .gate input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .gate button {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h1>KixHub</h1>
+       <p id="welcome"></p>
+     </div>
+     <button
+       onclick="signOut()"
+       style="
+         padding:6px 10px;
+         font-size:12px;
+         border-radius:6px;
+         border:1px solid #e5e7eb;
+          background:#fff;
+          cursor:pointer;
+        "
+      >
+        Sign out
+      </button>
+    </div>
+  </header>
+
+  <!-- NAME GATE -->
+  <div id="gate" class="gate hidden">
+    <h2>Welcome</h2>
+    <p>Please enter your name to continue.</p>
+    <input
+      id="nameInput"
+      placeholder="Your name"
+      onkeydown="if (event.key === 'Enter') saveName()"
+    />
+    <button onclick="saveName()">Continue</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard" class="hidden">
+    <div id="moduleGrid" class="grid"></div>
+    <div class="footer">
+      Internal system · LAN access only
+    </div>
+  </main>
+
+  <script>
+  const STORAGE_KEY = "kixhub_user";
+
+  function getUser() {
+    return localStorage.getItem(STORAGE_KEY);
+  }
+
+  // 🔧 MODIFIED: now informs server
+  async function saveName() {
+    const val = document.getElementById("nameInput").value.trim();
+    if (!val) return;
+
+    localStorage.setItem(STORAGE_KEY, val);
+
+    // tell server who logged in
+    await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ operator: val })
+    });
+
+    init();
+  }
+
+  // 🔧 MODIFIED: now clears server identity
+  async function signOut() {
+    localStorage.removeItem(STORAGE_KEY);
+
+    await fetch("/api/logout", { method: "POST" });
+
+    location.reload();
+  }
+
+  async function loadModules() {
+    const res = await fetch("/api/modules");
+    const modules = await res.json();
+
+    const grid = document.getElementById("moduleGrid");
+    grid.innerHTML = "";
+
+    modules.forEach(mod => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.onclick = () => {
+        window.location.href = mod.route;
+      };
+
+      card.innerHTML = `
+        <h3>${mod.name}</h3>
+        <p>${mod.description}</p>
+      `;
+
+      grid.appendChild(card);
+    });
+  }
+
+  function init() {
+    const user = getUser();
+
+    const gate = document.getElementById("gate");
+    const header = document.getElementById("header");
+    const dashboard = document.getElementById("dashboard");
+
+    if (!user) {
+      gate.classList.remove("hidden");
+      header.classList.add("hidden");
+      dashboard.classList.add("hidden");
+      return;
+    }
+
+    gate.classList.add("hidden");
+    header.classList.remove("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("welcome").textContent = `Signed in as ${user}`;
+
+    loadModules();
+  }
+
+  init();
+</script>
+
+</body>
+</html>

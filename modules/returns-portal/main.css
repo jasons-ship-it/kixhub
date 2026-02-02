@@ -1,0 +1,456 @@
+/* ============================================================================
+   GLOBAL QUICK ADJUST SETTINGS
+   ---------------------------------------------------------------------------
+   Edit these values to quickly resize key UI components.
+============================================================================ */
+
+:root {
+  --page-max-width: 1500px;      /* Controls max width of entire form layout */
+  --top-field-width: 260px;      /* Order Number + Customer Name width */
+  --left-col-width: 50%;       /* SKU / Cleanliness / Wear column width */
+  --notes-max-width: 700px;      /* Caps how wide Notes can expand */
+  --notes-height: 110px;         /* Default height of Notes textarea */
+}
+
+
+/* ============================================================================
+   GLOBAL BASE
+   ---------------------------------------------------------------------------
+   Removes phantom scrolling, centers page, sets default look.
+============================================================================ */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+  overflow-x: hidden;  /* Prevents horizontal scroll caused by wide flex items */
+}
+
+.page-wrapper {
+  max-width: var(--page-max-width);
+  margin: auto;
+}
+
+
+/* ============================================================================
+   HEADER
+   ---------------------------------------------------------------------------
+   Black bar at the top with title and sign-in/out controls.
+============================================================================ */
+
+.header {
+  display: flex;
+  align-items: center;
+  background: #1a202c;
+  color: rgb(239, 223, 223);
+  padding: 15px 20px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6em;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* ============================================================================
+   SIGN-IN AREA
+   ---------------------------------------------------------------------------
+   The name input + Sign In / Sign Out behavior.
+============================================================================ */
+
+.signin-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.signin-area input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  width: 220px;
+}
+
+.btn-signin {
+  background: #48bb78;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-signout {
+  background: #e53e3e;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.accessioner-name-display {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #c6f6d5;
+}
+
+/* ============================================================================
+   Order Selection Popup Modal
+   ---------------------------------------------------------------------------
+   Order selection field.
+============================================================================ */
+
+/* Selection Modal Styles */
+.custom-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.results-table th, .results-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.results-table tr:hover { background: #f9f9f9; }
+
+/* ============================================================================
+   IDENTIFICATION SECTION
+   ---------------------------------------------------------------------------
+   Order Number + Customer Name fields compacted, aligned, and side-by-side.
+============================================================================ */
+
+#identification-section {
+  padding: 10px 15px;  /* Reduced padding for compactness */
+  margin-bottom: 12px; /* Less vertical gap before item cards */
+}
+
+/* Side-by-side compact layout */
+.top-two-fields {
+  display: flex;
+  gap: 15px;           /* Fields closer than before */
+  margin-bottom: 10px; /* Tightens vertical spacing */
+}
+
+.top-two-fields .field-block {
+  flex: 0 0 var(--top-field-width);
+}
+
+.top-two-fields input[type="text"] {
+  width: 100%;
+  max-width: var(--top-field-width);
+}
+
+
+/* ============================================================================
+   FORM SECTIONS
+   ---------------------------------------------------------------------------
+   Generic container boxes.
+============================================================================ */
+
+.section {
+  border: 1px solid #ccc;
+  background: white;
+  padding: 12px;        /* Slightly reduced padding */
+  margin-bottom: 16px;  /* Reduced vertical whitespace */
+  border-radius: 8px;
+}
+
+
+/* ============================================================================
+   ITEM CARD WRAPPER
+============================================================================ */
+
+.item-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.item-section {
+  border: 1px dashed #888;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+
+/* ============================================================================
+   ITEM INPUT GRID (LEFT + RIGHT)
+   ---------------------------------------------------------------------------
+   Left column = SKU, Cleanliness, Wear, Accessories
+   Right column = Warranty, Notes, Camera, Photos
+============================================================================ */
+
+.item-inputs {
+  display: flex;
+  gap: 15px;   /* Slightly tighter */
+}
+
+/* Left column */
+.left-column {
+  flex: 0 0 var(--left-col-width);  /* Fixed width controlled by variable */
+}
+
+/* Right column */
+.right-column {
+  flex: 1;
+  max-width: var(--notes-max-width); /* Prevent Notes from going ultra-wide */
+  min-width: 0;                      /* Prevent flex overflow bugs */
+}
+
+
+/* ============================================================================
+   INPUTS / SELECTS / TEXTAREAS
+============================================================================ */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 6px;
+  font-size: 0.9em;
+  box-sizing: border-box;
+  margin-top: 2px;
+}
+
+textarea {
+  height: var(--notes-height);
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+/*============================================================================
+Success Banner
+=============================================================================*/
+
+.success-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background-color: #48bb78;
+  color: white;
+
+  padding: 18px;
+  text-align: center;
+  font-size: 1.3em;
+  font-weight: bold;
+
+  z-index: 1002;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: all 0.4s ease-out;
+}
+
+.success-banner.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/*==================
+Submit Visual
+==================*/
+
+.btn-loading {
+  background: #a0aec0 !important;
+  cursor: not-allowed !important;
+  color: #e2e8f0 !important;
+}
+
+.btn-loading::after {
+  content: " ...processing";
+  font-weight: normal;
+  font-size: 0.9em;
+}
+
+
+
+
+/* ============================================================================
+   REMOVE ITEM BUTTON
+============================================================================ */
+
+.delete-photo-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+
+  width: 26px;
+  height: 26px;
+
+  background: #e53e3e;
+  color: white;
+
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  line-height: 1;
+
+  padding: 0;
+  margin: 0;
+
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+
+/* ============================================================================
+   ACCESSORIES CHECKBOXES
+============================================================================ */
+
+.accessories-checkboxes {
+  margin-left: 10px;
+}
+
+.accessories-checkboxes label {
+  display: block;
+  margin-top: 4px;
+  font-weight: normal;
+}
+
+
+/* ============================================================================
+   PHOTO PREVIEW AREA
+============================================================================ */
+
+.photo-previews {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.photo-preview {
+  max-width: 260px;
+  max-height: 260px;
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   SELECTION BUTTON LOADING STATE
+   ---------------------------------------------------------------------------
+   Ensures the "Loading..." state is visually obvious immediately.
+============================================================================ */
+
+.selection-btn:disabled,
+.selection-btn[disabled] {
+    background-color: #cbd5e1 !important; /* Force Gray */
+    color: #64748b !important;           /* Muted Text */
+    border: 1px solid #94a3b8 !important;
+    cursor: wait !important;              /* Change mouse to loading spinner */
+    opacity: 1 !important;                /* Keep it solid so text is readable */
+    transform: none !important;           /* Disable any hover lift effects */
+}
+
+/* Optional: Add a subtle blink to show it's "thinking" */
+.selection-btn:disabled {
+    animation: pulse-gray 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-gray {
+    0% { background-color: #cbd5e1; }
+    50% { background-color: #e2e8f0; }
+    100% { background-color: #cbd5e1; }
+}
+
+
+/* ============================================================================
+   WORKING BUTTON STYLES
+============================================================================ */
+
+button:not(.remove-item):not(.btn-signin):not(.btn-signout) {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-primary {
+  background: #3182ce;
+  color: white;
+}
+
+.btn-danger {
+  background: #e53e3e;
+  color: white;
+}
+
+
+/* ============================================================================
+   ERROR/INVALID FIELD HIGHLIGHT
+============================================================================ */
+
+.invalid {
+  border: 2px solid red !important;
+  background: #ffe6e6 !important;
+}
+
+
+/* ============================================================================
+   RESPONSIVE BEHAVIOR
+============================================================================ */
+
+@media (max-width: 768px) {
+  .top-two-fields {
+    flex-direction: column;
+  }
+
+  .item-inputs {
+    flex-direction: column;
+  }
+}
